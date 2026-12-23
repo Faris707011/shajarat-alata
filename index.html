@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شجرة العطاء | جمعية البر الأهلية بمحافظة رجال ألمع</title>
+<meta name="claude:search" content="موقع تفاعلي بالعربية لجمعية البر الأهلية بمحافظة رجال ألمع بعنوان شجرة العطاء. يقترب المشاهد من مبنى الجمعية فينفتح الباب، ثم يمشي في ممر من الأشجار تتدلى من أغصانها بطاقات التبرع والمشاريع وكفالة الأيتام والترميم والتطوع والتواصل. Interactive Arabic charity website, walk-through garden scroll.">
+<meta name="description" content="من هنا يبدأ العطاء. تجربة تفاعلية تدخل فيها من باب جمعية البر الأهلية بمحافظة رجال ألمع إلى ممر من الأشجار تحمل أغصانها أقسام الموقع.">
+<meta name="theme-color" content="#6f9d94">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- المشهد ثابت على الشاشة، والتمرير يحرك الكاميرا إلى الأمام -->
+<main class="stage" id="stage">
+  <canvas id="garden" aria-hidden="true"></canvas>
+
+  <!-- 3. البطاقات المعلقة على الأغصان: تُبنى من js/content.js -->
+  <section class="signs" id="signs" aria-label="أقسام الموقع"></section>
+
+  <!-- 1. واجهة الجمعية وبابها -->
+  <header class="front" id="front">
+    <div class="photo" id="photo">
+      <img src="assets/building-day.jpg" width="2400" height="2880" fetchpriority="high"
+           alt="مبنى جمعية البر الأهلية بمحافظة رجال ألمع، وتظهر لوحة الجمعية وشعارها فوق المدخل">
+      <div class="door" id="door" aria-hidden="true"><i class="leaf r"></i><i class="leaf l"></i></div>
+    </div>
+    <div class="foliage" aria-hidden="true"><canvas id="fr"></canvas><canvas id="fl"></canvas></div>
+    <div class="intro" id="intro">
+      <div>
+        <p class="org">جمعية البر الأهلية بمحافظة رجال ألمع</p>
+        <h1>من هنا يبدأ العطاء</h1>
+      </div>
+      <div class="side">
+        <p class="sub">أثر يمتد.. وخير ينمو</p>
+        <button class="enter" id="cue"><span>مرّر لتدخل من الباب</span><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M5 6l7 7 7-7M5 16l7 7 7-7"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="bloom" id="bloom" aria-hidden="true"></div>
+
+  <!-- 4. اكتمال الشجرة -->
+  <section class="closing" id="closing">
+    <div class="say">
+      <span class="plaque"><img src="assets/logo.png" width="707" height="860" alt="شعار جمعية البر الأهلية بمحافظة رجال ألمع"></span>
+      <h2><span>كل غصن يحمل خيراً..</span> <span>وكل أثر يصنع فرقاً</span></h2>
+      <div class="end-acts"><button class="btn" data-open="donate">تبرع الآن</button><a id="waEnd"></a></div>
+    </div>
+    <footer class="ground">
+      <strong>جمعية البر الأهلية بمحافظة رجال ألمع</strong>
+      <button data-open="contact">تواصل معنا</button>
+      <button id="restart">العودة إلى الباب</button>
+    </footer>
+  </section>
+</main>
+<div class="track" id="track" aria-hidden="true"></div>
+
+<button class="brand" id="brand" aria-label="العودة إلى باب الجمعية"><img src="assets/logo.png" width="707" height="860" alt=""></button>
+<nav class="stem" id="stem" aria-label="التنقل بين الأغصان"><i id="sap"></i></nav>
+<button class="index-btn" id="indexBtn" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9M12 16c-5 0-7-3-7-6M12 13c5 0 7-3 7-6"/></svg>الأغصان
+</button>
+
+<dialog class="panel" id="panel" aria-labelledby="panelTitle"><div class="panel-in" id="panelIn"></div></dialog>
+
+<noscript><p class="nojs">يحتاج الموقع إلى تفعيل JavaScript لتنمو الشجرة وتظهر الأقسام.</p></noscript>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/garden.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
